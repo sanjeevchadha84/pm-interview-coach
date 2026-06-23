@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Interview Coach &mdash; Quick Reference Kit</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --fg: #1c1917;
+    --muted: #78716c;
+    --border: #d6d3d1;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --strong: #b91c1c;
+    --acceptable: #ca8a04;
+    --needs-work: #dc2626;
+    --card-bg: #ffffff;
+    --code-bg: #f5f5f4;
+    --tag-bg: #e7e5e4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  header {
+    border-bottom: 3px solid var(--fg);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  header p { color: var(--muted); margin-top: 0.25rem; font-size: 0.95rem; }
+
+  nav {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  nav h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.75rem; }
+
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  nav a {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+
+  nav a:hover { background: #dbeafe; }
+
+  section { margin-bottom: 3rem; }
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  h3 { font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: var(--fg); }
+  h4 { font-size: 0.95rem; font-weight: 700; margin: 1.25rem 0 0.5rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  p { margin-bottom: 0.75rem; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-accent {
+    border-left: 4px solid var(--accent);
+  }
+
+  .card-warn {
+    border-left: 4px solid var(--needs-work);
+    background: #fef2f2;
+  }
+
+  .question {
+    font-style: italic;
+    color: var(--fg);
+    margin-bottom: 0.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .question::before { content: none; }
+
+  .tag {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    background: var(--tag-bg);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .tag-source { background: #fef3c7; color: #92400e; }
+  .tag-round { background: #dbeafe; color: #1e40af; }
+  .tag-framework { background: #dcfce7; color: #166534; }
+
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+
+  .framework-box {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin: 0.75rem 0 1rem;
+    white-space: pre-line;
+  }
+
+  .model-answer {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0 1rem;
+    font-size: 0.9rem;
+  }
+
+  .model-answer p { margin-bottom: 0.5rem; }
+  .model-answer p:last-child { margin-bottom: 0; }
+
+  .mistakes {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0 1rem;
+  }
+
+  .interviewer-wants {
+    background: var(--accent-light);
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0 1rem;
+  }
+
+  .rubric-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  .rubric-table th, .rubric-table td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+  .rubric-table th { font-weight: 700; background: var(--code-bg); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .score-strong { color: #15803d; font-weight: 700; }
+  .score-acceptable { color: #a16207; font-weight: 700; }
+  .score-needs-work { color: #dc2626; font-weight: 700; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .step { display: flex; align-items: flex-start; margin-bottom: 0.75rem; }
+  .step p { margin-bottom: 0; }
+
+  details { margin-bottom: 0.75rem; }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.5rem 0;
+    color: var(--accent);
+  }
+  details summary:hover { text-decoration: underline; }
+
+  .prep-kit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+
+  .prep-file {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+  }
+
+  .prep-file code { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+  .prep-file p { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; margin-bottom: 0; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media print {
+    body { font-size: 11pt; }
+    .container { max-width: 100%; padding: 0; }
+    nav, footer { display: none; }
+    .card, .model-answer, .mistakes, .interviewer-wants, .framework-box { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>PM Interview Coach</h1>
+  <p>Quick Reference Kit &mdash; Question Banks, Answer Frameworks, and Evaluation Rubrics</p>
+</header>
+
+<nav>
+  <h2>Jump to</h2>
+  <ul>
+    <li><a href="#prep-kit">Prep Kit</a></li>
+    <li><a href="#product-sense">Product Sense</a></li>
+    <li><a href="#behavioral">Behavioral</a></li>
+    <li><a href="#case-study">Case Study</a></li>
+    <li><a href="#technical">Technical</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#frameworks">Frameworks</a></li>
+    <li><a href="#evaluation">Evaluation</a></li>
+    <li><a href="#career">Career &amp; Strategy</a></li>
+  </ul>
+</nav>
+
+<!-- ============ PREP KIT ============ -->
+<section id="prep-kit">
+  <h2>Prep Kit Structure</h2>
+  <p>When you run <code>/pm-interview-coach prep [company]</code>, the coach builds these six files at <code>~/interview-prep/[company-name]/</code>:</p>
+  <div class="prep-kit-grid">
+    <div class="prep-file"><code>00-company-research.md</code><p>Business model, revenue mechanics, products, competitive position, recent moves</p></div>
+    <div class="prep-file"><code>01-jd-bridge.md</code><p>JD requirement &rarr; your evidence &rarr; exact bridge phrase to say in the interview</p></div>
+    <div class="prep-file"><code>02-star-stories.md</code><p>Your stories in full STAR format: soundbite + use for + S/T/A/R</p></div>
+    <div class="prep-file"><code>03-domain-basics.md</code><p>Domain terminology with "your bridge" notes connecting your experience</p></div>
+    <div class="prep-file"><code>04-kpis-and-metrics.md</code><p>Role KPIs, answer scripts, and a quick-reference card</p></div>
+    <div class="prep-file"><code>05-30-60-90-plan.md</code><p>Deliverable-driven 30/60/90 plan specific to the company and role</p></div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT SENSE ============ -->
+<section id="product-sense">
+  <h2>Product Sense &mdash; Breakdown / Design Round</h2>
+  <p><span class="tag tag-source">Lewis Lin</span> <span class="tag tag-source">Cracking the PM Interview</span> <span class="tag tag-source">IITK Casebook 2024-25</span></p>
+  <p>Product sense questions test whether you can think like a PM who ships &mdash; not a PM who talks about shipping. Every answer must start with a user, move through a problem, and land on a measurable outcome.</p>
+
+  <h3>Universal Framework</h3>
+  <div class="framework-box"><span class="step-num">1</span> CLARIFY &mdash; Ask 1&ndash;2 questions to narrow scope (user segment, platform, geography, metric)
+<span class="step-num">2</span> USER &mdash; Name the specific user segment you're designing for and why
+<span class="step-num">3</span> PAIN &mdash; List 2&ndash;4 pain points for that user, then pick one to solve
+<span class="step-num">4</span> SOLUTION &mdash; Propose 2&ndash;3 solutions, evaluate tradeoffs, pick one
+<span class="step-num">5</span> METRICS &mdash; Define how you'd measure success (primary + guardrail)
+<span class="step-num">6</span> TRADEOFFS &mdash; Name what you're NOT building and why</div>
+
+  <!-- Cat 1 -->
+  <h3>Category 1: Product Improvement / Critique</h3>
+  <div class="card">
+    <p class="question">"Walk me through [COMPANY]'s [specific product]. What's working, what's broken, what would you change and why?"</p>
+    <p class="question">"If you were PM of [product] starting tomorrow, what's the first thing you'd investigate?"</p>
+    <p class="question">"Pick a product you use every day. What would you improve about it?"</p>
+    <p class="question">"How would you improve [well-known product] for [specific user segment]?"</p>
+  </div>
+
+  <h4>How to answer "How would you improve X?"</h4>
+  <div class="model-answer">
+    <p><strong>Step 1 &mdash; State the product's mission.</strong> "Gmail's mission is to help people manage communication efficiently across personal and professional contexts."</p>
+    <p><strong>Step 2 &mdash; Identify 2&ndash;3 user segments. Pick one.</strong> "Power users managing 200+ emails/day, casual users checking once a day, small business owners using it as their primary business tool. I'll focus on power users because they're the highest-retention segment and their pain is the most acute."</p>
+    <p><strong>Step 3 &mdash; List 3&ndash;4 pain points. Rank by severity.</strong> "1. Email triage takes too long. 2. Search requires exact recall. 3. Labels require manual setup. 4. Priority Inbox categorization is often wrong. I'd focus on #1 because it's the daily friction point."</p>
+    <p><strong>Step 4 &mdash; Propose 2&ndash;3 solutions. Evaluate effort vs. impact.</strong> "Option A: Smart batching &mdash; group emails by thread/sender with one-click archive-all. Low effort, high impact. Option B: AI-generated daily summary. High effort, high impact. Option C: Auto-categorization that improves with corrections. Medium effort, medium impact. I'd ship Option A first."</p>
+    <p><strong>Step 5 &mdash; Define success metrics.</strong> "Primary: reduction in average time-to-inbox-zero. Guardrail: no increase in important-email-missed rate. Secondary: DAU retention for power user cohort."</p>
+  </div>
+
+  <div class="interviewer-wants">
+    <strong>What interviewers look for:</strong> Did you start with the user or the feature? Did you explain WHY you picked that pain point over others? Did you define a metric before proposing the solution?
+  </div>
+
+  <div class="mistakes">
+    <strong>Common mistakes:</strong>
+    <ul>
+      <li>Starting with "I would add a feature that..." &mdash; no user, no problem</li>
+      <li>Listing 10 improvements without depth on any</li>
+      <li>Picking a pain point the product already solves</li>
+      <li>Forgetting to define success metrics</li>
+    </ul>
+  </div>
+
+  <!-- Cat 2 -->
+  <h3>Category 2: Design a New Product / Feature</h3>
+  <div class="card">
+    <p class="question">"Design a feature that would increase [specific metric] for [COMPANY]'s [product]."</p>
+    <p class="question">"What would you build to address [specific user problem at this company]?"</p>
+    <p class="question">"Design an app for [user type] to solve [problem]."</p>
+    <p class="question">"How would you design [new product category] from scratch?"</p>
+    <p class="question">"Build me a feature to increase engagement for [product]."</p>
+  </div>
+
+  <h4>How to answer "Design a feature for X"</h4>
+  <div class="model-answer">
+    <p><strong>Step 1 &mdash; Clarify scope.</strong> "Are we optimizing for new user acquisition, existing user engagement, or monetization? Mobile, web, or both?"</p>
+    <p><strong>Step 2 &mdash; Define the user.</strong> "I'll focus on mid-market sales reps who use [product] daily but have a 40% feature adoption rate."</p>
+    <p><strong>Step 3 &mdash; Map the user journey.</strong> "Today a rep logs in &rarr; checks pipeline &rarr; updates deal stages &rarr; logs out. Drop-off happens between 'check pipeline' and 'use forecasting tools' because forecasting is buried three clicks deep."</p>
+    <p><strong>Step 4 &mdash; Propose the feature.</strong> "An auto-generated weekly forecast card on the pipeline view every Monday. Pulls from deal velocity data, requires zero additional input, surfaces three things: deals likely to close, deals at risk, and pipeline coverage ratio."</p>
+    <p><strong>Step 5 &mdash; Define success.</strong> "Primary: weekly forecasting feature adoption rate (target 30% in Q1). Guardrail: no increase in forecast inaccuracy. Leading: click-through rate on the forecast card."</p>
+    <p><strong>Step 6 &mdash; Articulate tradeoffs.</strong> "NOT building a full forecasting suite &mdash; that's 6 months. This is a lightweight entry point. Risk: auto-generated forecasts might erode trust if wrong, so we need a feedback mechanism from day one."</p>
+  </div>
+
+  <div class="interviewer-wants">
+    <strong>What interviewers look for:</strong> User journey thinking (not just features). Clear articulation of WHY this feature over alternatives. Awareness of what you're choosing NOT to build.
+  </div>
+
+  <!-- Cat 3 -->
+  <h3>Category 3: Prioritization</h3>
+  <div class="card">
+    <p class="question">"You have 5 feature requests and a 3-person engineering team for one quarter. Walk me through how you'd prioritize."</p>
+    <p class="question">"The CEO wants Feature A. Sales wants Feature B. Customers are asking for Feature C. What do you build and why?"</p>
+    <p class="question">"You have limited resources. How do you decide between fixing tech debt and building new features?"</p>
+    <p class="question">"Your roadmap has 3 items. A critical bug comes in. What do you do?"</p>
+  </div>
+
+  <h4>Model answer: "CEO vs. Sales vs. Customers"</h4>
+  <div class="model-answer">
+    <p>"First, I'd understand what's behind each request &mdash; not the feature, but the problem. The CEO's request reflects a strategic bet. Sales wants something that closes deals. Customers want something that solves a daily pain."</p>
+    <p>"I'd map each to our North Star metric. Growth phase + Sales feature unblocks pipeline &rarr; that might win. Retention phase + customer churn spiking &rarr; customer feature wins."</p>
+    <p>"I'd push back on the CEO: 'What happens if we don't build this for 6 months?' If the answer is 'we miss a market window,' it's urgent. If it's 'I just think it's important,' it can wait."</p>
+    <p>"For this quarter: build the customer feature (directly reduces churn &mdash; our biggest lever). Give Sales a workaround. Present the CEO's request as a Q3 strategic initiative with a lightweight prototype to validate the thesis first."</p>
+  </div>
+
+  <div class="mistakes">
+    <strong>Common mistakes:</strong>
+    <ul>
+      <li>Trying to build everything &mdash; "We could do all three if we scope down"</li>
+      <li>Defaulting to the CEO because they're senior</li>
+      <li>No framework &mdash; just vibes and "I think Feature B is most impactful"</li>
+    </ul>
+  </div>
+
+  <!-- Cat 4 -->
+  <h3>Category 4: Product Strategy</h3>
+  <div class="card">
+    <p class="question">"Where do you see [COMPANY]'s [product area] in 3 years? What would you build toward that?"</p>
+    <p class="question">"How would you define success for [product] 12 months from now?"</p>
+    <p class="question">"A competitor just launched a feature that copies your core product. What do you do?"</p>
+    <p class="question">"Should [COMPANY] enter [adjacent market]? Why or why not?"</p>
+    <p class="question">"How would you monetize [free product]?"</p>
+  </div>
+
+  <h4>Model answer: "Competitor copies your core product"</h4>
+  <div class="model-answer">
+    <p>"First, separate signal from noise. A competitor launching a lookalike is not the same as winning your customers. Check: are we seeing increased churn? Are prospects mentioning them in sales calls? Is their version actually better?"</p>
+    <p>"If they're gaining ground &mdash; double down on differentiation, not feature-matching. Matching features is a race to commodity."</p>
+    <p>"Short-term: ship features that widen the gap for best customers. Medium-term: build switching costs &mdash; integrations, data lock-in, team workflows. Long-term: move up the stack &mdash; compete on platform, not feature."</p>
+  </div>
+
+  <div class="interviewer-wants">
+    <strong>What interviewers look for:</strong> Market awareness beyond the product. Ability to think in time horizons. Willingness to make a bet and defend it.
+  </div>
+
+  <!-- Cat 5 -->
+  <h3>Category 5: Favorite Product</h3>
+  <div class="card">
+    <p class="question">"What's your favorite product and why?"</p>
+    <p class="question">"Tell me about a product you think is poorly designed."</p>
+    <p class="question">"What's the best product experience you've had recently?"</p>
+    <p class="question">"What app on your phone would you redesign?"</p>
+  </div>
+
+  <h4>Framework</h4>
+  <div class="framework-box">1. Name the product and the specific use case (not just the product)
+2. Explain what it does well at a structural level (not "it's intuitive" &mdash; WHY?)
+3. Identify one weakness or missed opportunity
+4. Suggest what you'd change and why</div>
+
+  <h4>Model answer: "What's your favorite product?"</h4>
+  <div class="model-answer">
+    <p>"Linear for issue tracking &mdash; specifically how it handles the transition from planning to execution for a 5&ndash;10 person product team."</p>
+    <p><strong>What it does well:</strong> Speed is a feature. Keyboard-first, instant transitions, default views match how PMs think &mdash; cycles, not sprints. They removed friction Jira normalized.</p>
+    <p><strong>Weakness:</strong> Reporting is shallow. Great for doing the work, weak for communicating it. Showing a VP what happened last quarter means exporting to a spreadsheet.</p>
+    <p><strong>What I'd build:</strong> A stakeholder view &mdash; read-only dashboard pulling from existing cycle data, zero extra input, answers: what shipped, what's next, what's blocked.</p>
+  </div>
+
+  <div class="mistakes">
+    <strong>Common mistakes:</strong>
+    <ul>
+      <li>Picking a product you can't analyze deeply</li>
+      <li>Only saying what's good &mdash; no weakness means no product judgment</li>
+      <li>Picking an obscure product the interviewer has never used</li>
+    </ul>
+  </div>
+
+  <!-- Cat 6 -->
+  <h3>Category 6: Metrics and Measurement</h3>
+  <div class="card">
+    <p class="question">"How would you measure the success of [feature]?"</p>
+    <p class="question">"Define the North Star metric for [product]."</p>
+    <p class="question">"Your DAU dropped 15% week-over-week. Walk me through your investigation."</p>
+    <p class="question">"How would you set up an A/B test for [feature change]?"</p>
+    <p class="question">"What metrics would you put on a dashboard for [product area]?"</p>
+  </div>
+
+  <h4>How to answer "How would you measure success?"</h4>
+  <div class="framework-box">1. State the goal of the feature/product
+2. Define a primary metric (the one number you'd bet on)
+3. Define guardrail metrics (what you don't want to break)
+4. Define leading indicators (early signals before the primary moves)</div>
+
+  <h4>Model answer: "DAU dropped 15%"</h4>
+  <div class="model-answer">
+    <p>"Before I investigate: is this 15% across all users, or concentrated in a segment? Sudden or gradual? Did anything ship this week?"</p>
+    <p><strong>1. Segment the drop</strong> &mdash; by platform, geography, user cohort, acquisition channel. If concentrated, the cause is usually specific.</p>
+    <p><strong>2. Check external factors</strong> &mdash; app store update, competitor launch, seasonal pattern, marketing campaign ended, viral moment that inflated baseline.</p>
+    <p><strong>3. Check internal factors</strong> &mdash; deployment, feature flag change, infra incident, broken flow, increased latency.</p>
+    <p><strong>4. Funnel analysis</strong> &mdash; where are users dropping? Login? Home? Core action? Login fine + core action drops = product change. Login drops = external.</p>
+    <p><strong>5. Qualitative signal</strong> &mdash; support tickets, app store reviews, social media. A 15% drop generates noise somewhere.</p>
+    <p>"Once isolated: bug (fix now), product change we shipped (evaluate/rollback), external (monitor), structural trend (strategic response)."</p>
+  </div>
+
+  <div class="interviewer-wants">
+    <strong>What interviewers look for:</strong> Structured investigation, not guessing. Clarifying questions before diving in. Distinguishing correlation from causation.
+  </div>
+
+  <div class="mistakes">
+    <strong>Common mistakes:</strong>
+    <ul>
+      <li>Jumping to "it's a bug" without segmenting</li>
+      <li>Not asking whether the baseline was artificially inflated</li>
+      <li>Proposing fixes before diagnosing the cause</li>
+      <li>Ignoring external factors entirely</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ BEHAVIORAL ============ -->
+<section id="behavioral">
+  <h2>Behavioral &mdash; HM/Panel Round</h2>
+  <p><span class="tag tag-source">Lewis Lin "PM Interview 164 Questions"</span> <span class="tag tag-source">Cracking the PM Interview</span></p>
+
+  <h3>Self-introduction</h3>
+  <div class="card">
+    <p class="question">"Walk me through your background and why you're relevant for this role."</p>
+    <p class="question">"Tell me about yourself in 2 minutes."</p>
+  </div>
+
+  <h3>Cross-functional leadership</h3>
+  <div class="card">
+    <p class="question">"Tell me about your biggest cross-functional project &mdash; who was involved, what was your role, what did you deliver?"</p>
+    <p class="question">"Describe a time you coordinated across multiple teams with different priorities simultaneously."</p>
+    <p class="question">"Tell me about a project where you had to influence teams you had no authority over."</p>
+  </div>
+
+  <h3>Process and operational design</h3>
+  <div class="card">
+    <p class="question">"Tell me about a time you designed a process from scratch. What did you build and how did it hold up?"</p>
+    <p class="question">"Describe a situation where an operational process was broken. How did you fix it?"</p>
+    <p class="question">"Tell me about the most complex operational workflow you've owned end to end."</p>
+  </div>
+
+  <h3>Data and analytical depth</h3>
+  <div class="card">
+    <p class="question">"Tell me about a time you dug deep into data to solve a problem. What did you find and what did you do with it?"</p>
+    <p class="question">"Describe a decision you made that was driven entirely by data &mdash; not intuition."</p>
+    <p class="question">"Tell me about a time a metric you were tracking told you something unexpected."</p>
+    <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem"><em>Lewis Lin: "Diving Deep into Data" &mdash; expects: specific dataset, unexpected finding, action taken, result</em></p>
+  </div>
+
+  <h3>Stakeholder management</h3>
+  <div class="card">
+    <p class="question">"Tell me about a time you had to manage a difficult stakeholder who pushed back hard on your direction."</p>
+    <p class="question">"How do you get buy-in from a senior stakeholder who is skeptical of your proposal?"</p>
+    <p class="question">"Tell me about a time you had to align teams with conflicting priorities."</p>
+    <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem"><em>Lewis Lin: "Most Difficult Interaction" &mdash; expects: context, specific tension, how you handled it, resolution</em></p>
+  </div>
+
+  <h3>Risk and failure</h3>
+  <div class="card">
+    <p class="question">"Tell me about a risk you took that didn't pan out. What happened and what did you learn?"</p>
+    <p class="question">"Tell me about a time you missed a deadline or a target. What went wrong?"</p>
+    <p class="question">"Describe a project that failed. What would you do differently?"</p>
+  </div>
+
+  <h3>Innovation and improvement</h3>
+  <div class="card">
+    <p class="question">"Tell me about the most innovative thing you've built or shipped."</p>
+    <p class="question">"Describe a time you drove significant cost reduction or efficiency gain through technology."</p>
+    <p class="question">"Tell me about a time you automated something that was previously done manually."</p>
+  </div>
+
+  <h3>Learning and adaptability</h3>
+  <div class="card">
+    <p class="question">"Tell me about a time you had to learn something completely new, fast."</p>
+    <p class="question">"What's something you've learned outside of work recently that changed how you think about your job?"</p>
+  </div>
+
+  <h3>Business impact</h3>
+  <div class="card">
+    <p class="question">"How do you connect your work to business outcomes? Give me a specific example."</p>
+    <p class="question">"Tell me about the project in your career with the highest ROI or business impact."</p>
+  </div>
+
+  <h3>Trust and credibility</h3>
+  <div class="card">
+    <p class="question">"Tell me about a time you had to earn the trust of a skeptical team."</p>
+    <p class="question">"Describe a time you joined a new team and established credibility quickly."</p>
+  </div>
+
+  <h3>Standard "why" questions</h3>
+  <div class="card">
+    <p class="question">"Why [COMPANY]?"</p>
+    <p class="question">"Why this role?"</p>
+    <p class="question">"What happened at [previous employer] / why are you on the market?"</p>
+    <p class="question">"Where do you see yourself in 3&ndash;5 years?"</p>
+    <p class="question">"What are your strengths? What are your weaknesses?"</p>
+  </div>
+</section>
+
+<!-- ============ CASE STUDY ============ -->
+<section id="case-study">
+  <h2>Case Study &mdash; Problem Solving Round</h2>
+  <p><span class="tag tag-source">IITK PM Casebook 2024-25</span> <span class="tag tag-source">Cracking the PM Interview</span> <span class="tag tag-source">Lewis Lin</span></p>
+
+  <h3>Metric decline / root cause</h3>
+  <div class="card">
+    <p class="question">"A key metric dropped 20% in the last 30 days. Walk me through how you'd investigate."</p>
+    <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem"><em>IITK RCA framework: clarify scope &rarr; segment &rarr; hypothesize &rarr; test &rarr; fix</em></p>
+  </div>
+
+  <h3>Process / system design</h3>
+  <div class="card">
+    <p class="question">"Design the core system for [COMPANY]'s [key function]. Walk me through data flow, controls, and exception handling."</p>
+  </div>
+
+  <h3>Metrics and measurement</h3>
+  <div class="card">
+    <p class="question">"What KPIs would you define for [core function]? How would you measure success?"</p>
+    <p class="question">"You're 30 days into the role. What metrics go on your dashboard and why?"</p>
+    <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem"><em>IITK: North Star &rarr; leading indicators &rarr; guardrail metrics</em></p>
+  </div>
+
+  <h3>Guesstimate</h3>
+  <div class="card">
+    <p class="question">"Estimate [key volume] that [COMPANY] handles per day."</p>
+    <p style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem"><em>IITK: clarify &rarr; segment &rarr; estimate &rarr; sanity check</em></p>
+  </div>
+</section>
+
+<!-- ============ TECHNICAL ============ -->
+<section id="technical">
+  <h2>Technical &mdash; Domain Deep Dive Round</h2>
+
+  <h3>PM fundamentals</h3>
+  <div class="card">
+    <p class="question">"Walk me through how you define and track a North Star metric."</p>
+    <p class="question">"How do you write a PRD? Walk me through your process."</p>
+    <p class="question">"How do you decide what goes into a sprint vs. stays in the backlog?"</p>
+  </div>
+
+  <h3>Data / SQL</h3>
+  <div class="card">
+    <p class="question">"Write a SQL query to identify [data problem relevant to this role]."</p>
+    <p class="question">"Walk me through how you'd use data to validate a product hypothesis."</p>
+  </div>
+
+  <h3>Systems and integration</h3>
+  <div class="card">
+    <p class="question">"What's your experience with [relevant platform]? Walk me through a specific workflow you built or configured."</p>
+    <p class="question">"How do you approach system migrations?"</p>
+  </div>
+
+  <h3>Domain-specific (adapt from prep kit)</h3>
+  <div class="two-col">
+    <div class="card"><strong>B2B SaaS:</strong> pipeline, lead scoring, campaign fulfillment, intent data</div>
+    <div class="card"><strong>Fintech:</strong> revenue recognition, GL close, reconciliation, ERP, treasury</div>
+    <div class="card"><strong>Marketplace:</strong> matching, take rate, supply-demand, fraud</div>
+    <div class="card"><strong>AI/ML:</strong> model evaluation, latency, feature pipelines, responsible AI</div>
+  </div>
+</section>
+
+<!-- ============ LEADERSHIP ============ -->
+<section id="leadership">
+  <h2>Senior Leadership &mdash; Director/VP Round</h2>
+
+  <h3>Vision and strategy</h3>
+  <div class="card">
+    <p class="question">"Where do you see [COMPANY]'s [product area] in 3&ndash;5 years? What would you build?"</p>
+    <p class="question">"What's the most important thing a PM can do in their first 90 days here?"</p>
+  </div>
+
+  <h3>Executive presence</h3>
+  <div class="card">
+    <p class="question">"You disagree with a decision leadership has made. What do you do?"</p>
+    <p class="question">"Tell me about a time you changed a senior leader's mind."</p>
+  </div>
+
+  <h3>Culture and ownership</h3>
+  <div class="card">
+    <p class="question">"What does ownership mean to you in a professional context? Give me a specific example."</p>
+    <p class="question">"This company moves fast. Tell me about a time you operated at a pace that felt uncomfortable."</p>
+  </div>
+
+  <h3>Team and influence</h3>
+  <div class="card">
+    <p class="question">"You don't have direct reports. How would you build influence across Engineering and other teams?"</p>
+    <p class="question">"How do you develop people who work alongside you but don't report to you?"</p>
+  </div>
+</section>
+
+<!-- ============ FRAMEWORKS ============ -->
+<section id="frameworks">
+  <h2>Quick Reference: Answer Frameworks</h2>
+
+  <div class="two-col">
+    <div class="card card-accent">
+      <h3 style="margin-top:0">STAR (Behavioral)</h3>
+      <p><strong>S</strong>ituation &mdash; 2&ndash;3 sentences of context<br>
+      <strong>T</strong>ask &mdash; what YOU were accountable for<br>
+      <strong>A</strong>ction &mdash; 4&ndash;6 bullets, "I" not "we"<br>
+      <strong>R</strong>esult &mdash; quantified before/after</p>
+      <p style="font-size:0.85rem;color:var(--muted)">Target: under 3 minutes. Cut Situation, not Action.</p>
+    </div>
+
+    <div class="card card-accent">
+      <h3 style="margin-top:0">RCA (Metric Decline)</h3>
+      <p><strong>1.</strong> Clarify scope &mdash; when, where, how much?<br>
+      <strong>2.</strong> Segment &mdash; platform, geo, cohort<br>
+      <strong>3.</strong> Hypothesize &mdash; internal vs. external<br>
+      <strong>4.</strong> Test &mdash; data check for each hypothesis<br>
+      <strong>5.</strong> Fix &mdash; recommend action + timeline</p>
+    </div>
+
+    <div class="card card-accent">
+      <h3 style="margin-top:0">Product Sense (Design/Improve)</h3>
+      <p><strong>1.</strong> Clarify &mdash; scope, platform, metric<br>
+      <strong>2.</strong> User &mdash; name the segment<br>
+      <strong>3.</strong> Pain &mdash; 2&ndash;4 pain points, pick one<br>
+      <strong>4.</strong> Solution &mdash; 2&ndash;3 options, pick one<br>
+      <strong>5.</strong> Metrics &mdash; primary + guardrail<br>
+      <strong>6.</strong> Tradeoffs &mdash; what you're NOT building</p>
+    </div>
+
+    <div class="card card-accent">
+      <h3 style="margin-top:0">Prioritization</h3>
+      <p><strong>1.</strong> Understand the "why" behind each request<br>
+      <strong>2.</strong> Map to North Star metric<br>
+      <strong>3.</strong> Score: impact &times; effort &times; strategic alignment<br>
+      <strong>4.</strong> Commit to a ranking<br>
+      <strong>5.</strong> Explain what you're NOT building</p>
+    </div>
+  </div>
+
+  <h3>Pressure Techniques</h3>
+  <div class="card">
+    <ul>
+      <li><strong>Buy time:</strong> "Let me take 10 seconds to structure my answer."</li>
+      <li><strong>Name your framework:</strong> "I'll use STAR for this one."</li>
+      <li><strong>Restart cleanly:</strong> "Let me come back to that &mdash; I want to give you a cleaner answer."</li>
+      <li><strong>2-minute rule:</strong> Practice behavioral answers with a timer. Rambling is a rehearsal problem.</li>
+      <li><strong>Breathe:</strong> 2 seconds before you begin. Not a pause &mdash; a reset.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ EVALUATION ============ -->
+<section id="evaluation">
+  <h2>Evaluation Rubrics</h2>
+
+  <table class="rubric-table">
+    <thead>
+      <tr><th>Round</th><th>Strong</th><th>Acceptable</th><th>Needs Work</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Behavioral</strong></td>
+        <td class="score-strong">Specific situation, clear "I" ownership, concrete actions, quantified result, under 3 min</td>
+        <td class="score-acceptable">Good story but vague on numbers, or slight "we" overuse</td>
+        <td class="score-needs-work">Generic, no specific story, result missing, team credit throughout</td>
+      </tr>
+      <tr>
+        <td><strong>Case</strong></td>
+        <td class="score-strong">Clarified first, used framework, showed prioritization logic, defined KPIs, quantified impact</td>
+        <td class="score-acceptable">Good instincts but skipped clarification or jumped to solution</td>
+        <td class="score-needs-work">Started with solutions, no data orientation, no metrics defined</td>
+      </tr>
+      <tr>
+        <td><strong>Product Sense</strong></td>
+        <td class="score-strong">Named user segment, 2+ pain points justified, multiple solutions with tradeoffs, primary + guardrail metrics, stated what NOT to build, 4&ndash;6 min structured answer</td>
+        <td class="score-acceptable">Real user problem identified, reasonable solution, but skipped user definition or forgot metrics</td>
+        <td class="score-needs-work">Jumped to features, no user, no metrics, no tradeoffs, under 2 or over 8 min</td>
+      </tr>
+      <tr>
+        <td><strong>Technical</strong></td>
+        <td class="score-strong">Correct domain concepts, personal experience with specifics, systems thinking</td>
+        <td class="score-acceptable">Concept correct, specifics thin</td>
+        <td class="score-needs-work">Domain terms confused, no personal example</td>
+      </tr>
+      <tr>
+        <td><strong>Leadership</strong></td>
+        <td class="score-strong">Clear POV, examples cited, vision grounded in constraints, no hedging</td>
+        <td class="score-acceptable">Good content but overly safe</td>
+        <td class="score-needs-work">Deferential, no conviction</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ CAREER ============ -->
+<section id="career">
+  <h2>Career Assessment &amp; Strategy</h2>
+
+  <h3>PM Archetypes</h3>
+  <div class="two-col">
+    <div class="card"><strong>Operator PM</strong><br>Process, systems, cross-functional coordination. Fit: fintech ops, RevOps, enterprise SaaS.</div>
+    <div class="card"><strong>Data PM</strong><br>SQL, metrics, funnels, experimentation. Fit: growth, B2B analytics, platforms.</div>
+    <div class="card"><strong>Builder PM</strong><br>Product-first, UX intuition, user research. Fit: consumer, B2C, PLG.</div>
+    <div class="card"><strong>Domain PM</strong><br>Deep vertical expertise. Fit: healthtech, fintech, logistics.</div>
+  </div>
+  <div class="card" style="margin-top:0.75rem"><strong>AI / Technical PM</strong><br>Model behavior, latency, ML infrastructure. Fit: AI-native products, infra, APIs.</div>
+
+  <h3>Transition Candidate Language</h3>
+  <div class="card card-accent">
+    <table class="rubric-table" style="margin:0">
+      <thead><tr><th>What you said</th><th>What to say instead</th></tr></thead>
+      <tbody>
+        <tr><td>"Led the requirements gathering"</td><td>"Defined product requirements and acceptance criteria for..."</td></tr>
+        <tr><td>"Coordinated between teams"</td><td>"Drove cross-functional alignment across X and Y teams to deliver..."</td></tr>
+        <tr><td>"Built the process"</td><td>"Designed and shipped the [process] that reduced [problem] by [X]"</td></tr>
+        <tr><td>"Managed the implementation"</td><td>"Owned end-to-end delivery of [system/feature] serving [users/teams]"</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Optimization Sequence</h3>
+  <div class="card">
+    <ol>
+      <li><strong>Resume + LinkedIn</strong> &mdash; fix the funnel first if callbacks are low</li>
+      <li><strong>STAR story bank</strong> &mdash; 8 strong stories cover 80% of behavioral questions</li>
+      <li><strong>Prep kits for top 2&ndash;3 companies</strong> &mdash; depth converts better than breadth</li>
+      <li><strong>Case and product sense drills</strong> &mdash; PM roles almost always include case rounds</li>
+      <li><strong>Networking</strong> &mdash; only after you have something compelling to say</li>
+    </ol>
+  </div>
+
+  <h3>4-Week Sprint to Interview-Ready</h3>
+  <div class="card">
+    <p><strong>Week 1:</strong> Build prep kit (JD + company research + domain). Build STAR story bank.</p>
+    <p><strong>Week 2:</strong> Run 3&ndash;4 behavioral mocks. Fix stories that need work.</p>
+    <p><strong>Week 3:</strong> Run 2 case rounds + 1 technical. Fix biggest structural gap.</p>
+    <p><strong>Week 4:</strong> Leadership + full-loop mock. Endgame questions. Review 30-60-90 plan.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Sources: Lewis C. Lin <em>PM Interview 164 Questions</em> &amp; <em>Interview Math</em> | <em>Cracking the PM Interview</em> (McDowell &amp; Bavaro) | IITK PM Casebook 2024&ndash;25</p>
+  <p>Generated by <a href="https://github.com/sanjeevchadha84/pm-interview-coach">pm-interview-coach</a> &mdash; a Claude Code slash command</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -6,6 +6,18 @@ Works for **practicing PMs** preparing for interviews and **transition candidate
 
 ---
 
+## Quick Reference HTML Kit
+
+Open the full question bank with answer frameworks, model answers, and evaluation rubrics in your browser:
+
+```bash
+open pm-interview-coach-kit.html
+```
+
+Self-contained HTML file — no server, no dependencies. Works offline. Includes the expanded product-sense section with 6 question categories, detailed answer walkthroughs, model answers, interviewer expectations, and common mistakes.
+
+---
+
 ## What it does
 
 **Prep Kit Builder** — the core differentiator. Paste in a JD and the coach builds:
@@ -16,7 +28,7 @@ Works for **practicing PMs** preparing for interviews and **transition candidate
 - `04-kpis-and-metrics.md` — role-specific KPIs with full answer scripts and a quick-reference card
 - `05-30-60-90-plan.md` — a specific 30-60-90 plan written for this company and this role, with deliverables for each phase
 
-**Mock Coaching** — runs 4–6 questions per session. After each answer: scores it (Strong / Acceptable / Needs Work), gives 3–5 specific feedback bullets, redirects to a better story from your bank if the answer was weak.
+**Mock Coaching** — runs 4–6 questions per session. After each answer: scores it (Strong / Acceptable / Needs Work), gives 3–5 specific feedback bullets, redirects to a better story from your bank if the answer was weak. The **product-sense round** includes 6 question categories with full answer frameworks, model answers, and evaluation rubrics: product improvement, feature design, prioritization, product strategy, favorite product, and metrics/measurement.
 
 **Career Assessment** — for transition candidates: identifies your PM archetype, maps your strongest domain fits, translates your work into PM language, names your unfair advantage, and sets realistic seniority targets.
 
@@ -69,6 +81,140 @@ The `/pm-interview-coach` command is now available in any Claude Code session.
 
 ---
 
+## Example: Preparing for Google, Sr. Product Manager
+
+Here's what a real prep cycle looks like — from zero to interview-ready across 4 sessions.
+
+### Session 1 — Build the prep kit
+
+```
+/pm-interview-coach prep google
+```
+
+The coach asks you to paste the JD (or give a URL/file path), then collects your context:
+
+1. Your name
+2. Target company and role — Google, Sr. Product Manager
+3. Current situation — where you work now, why you're interviewing
+4. Background — 2–3 projects you've built, owned, or led, with outcomes
+5. PM history — formal PM title, or transitioning from an adjacent role?
+6. Round structure — how many rounds and what types, if you know
+7. One thing you're nervous about
+
+The coach researches Google and builds your full prep kit at `~/interview-prep/google/`:
+
+| File | What you get |
+|---|---|
+| `00-company-research.md` | Google's business model, revenue mechanics, products, recent moves, what they care about in a PM hire |
+| `01-jd-bridge.md` | Every JD requirement mapped to YOUR background, with exact bridge phrases to say in the interview |
+| `02-star-stories.md` | Your experiences converted to full STAR format in PM language |
+| `03-domain-basics.md` | Domain terminology with "your bridge" notes connecting your experience to each concept |
+| `04-kpis-and-metrics.md` | Role KPIs with answer scripts and a quick-reference card |
+| `05-30-60-90-plan.md` | A 30-60-90 plan written for this specific role at Google |
+
+The **JD bridge file** (`01-jd-bridge.md`) is the highest-value output — it gives you the exact language for every requirement, not just a mapping.
+
+**Study companion:** Open the HTML kit alongside your prep kit files. It has the answer frameworks you'll use to structure your mock answers — especially the product-sense flow.
+
+```bash
+open pm-interview-coach-kit.html
+```
+
+**Between sessions:** Read the prep kit cover to cover. Practice each STAR story aloud 3 times. Then close the file and say it from memory — the specifics (numbers, company names, what you built) need to come without pausing.
+
+---
+
+### Session 2 — Behavioral mock
+
+```
+/pm-interview-coach behavioral
+```
+
+The coach loads your existing Google prep kit and runs 4–6 behavioral questions. After each answer:
+
+- **Score:** Strong / Acceptable / Needs Work
+- **Feedback:** 3–5 specific bullets — what landed, what was vague, what was missing
+- **Story redirect:** If your answer was weak, the coach points you to a better story from your STAR bank — "Your [story label] fits this better — try reframing around that"
+- **Retry option:** Retry the same question or move on
+
+At the end of the round: strongest moment, biggest gap to fix, one thing to change next time.
+
+**Between sessions:** Rework weak stories. Practice the 2-minute rule — time yourself on every behavioral answer. Rambling is always a rehearsal problem.
+
+---
+
+### Session 3 — Product sense mock
+
+Before this session, study the 6 product-sense categories in the HTML kit. Each has a model answer showing what a Strong response looks like.
+
+```bash
+open pm-interview-coach-kit.html
+```
+
+Then run the mock:
+
+```
+/pm-interview-coach product-sense
+```
+
+The coach runs questions across 6 categories: product improvement, feature design, prioritization, product strategy, favorite product, and metrics. Example question:
+
+> "How would you improve Google Maps for commuters?"
+
+The coach expects you to follow this structure:
+
+```
+CLARIFY   → "Are we focused on driving, transit, or both? Mobile only?"
+USER      → "Daily commuters in metro areas using transit, 25–45"
+PAIN      → "1. Real-time delay info is unreliable  2. No multimodal planning
+             3. Crowding data is missing  → I'll solve #1"
+SOLUTION  → "Option A: crowdsourced delay verification  Option B: ML delay prediction
+             Option C: carrier API integration  → I'd ship Option C"
+METRICS   → "Primary: on-time prediction accuracy. Guardrail: no increase in route
+             calculation latency. Leading: user trust rating on delay alerts"
+TRADEOFFS → "NOT building crowdsourcing — high effort, cold-start problem.
+             NOT redesigning the UI — scope creep for this quarter"
+```
+
+Answers are scored with the product-sense rubric. **Strong** = named a user segment, justified the pain point, compared multiple solutions, defined primary + guardrail metrics, stated what you're NOT building. **Needs Work** = jumped straight to features.
+
+---
+
+### Session 4 — Full loop + final prep
+
+```
+/pm-interview-coach random
+```
+
+This simulates the real interview — questions from any round type. You'll get behavioral, case, product sense, and leadership questions mixed together, scored after each.
+
+Or, if you want to reassess your positioning:
+
+```
+/pm-interview-coach career
+```
+
+When the interviewer asks "Tell me about your first 90 days," pull from `05-30-60-90-plan.md` — it's already written for this role at Google.
+
+**After the session:** Use the evaluation rubrics in the HTML kit to self-score practice answers on your own between coaching sessions.
+
+```bash
+open pm-interview-coach-kit.html
+```
+
+---
+
+### Tips
+
+- **Start with `prep`** — every other mode works better with a kit loaded
+- **Run `story` before `behavioral`** if your STAR bank is thin or you're a transition candidate
+- **Open the HTML kit alongside every session** (`open pm-interview-coach-kit.html`) — it has the frameworks, model answers, and rubrics you'll reference while practicing
+- **Kits persist** — come back to the same company across sessions and it loads the existing kit
+- **Score your own answers** — paste a drafted answer to get it scored: `/pm-interview-coach [your answer]`
+- **Between sessions:** read model answers in the HTML kit, practice STAR stories aloud with a 2-minute timer
+
+---
+
 ## How a full prep session works
 
 ```
@@ -117,7 +263,7 @@ What kind of PM am I naturally suited for? Which domains match my background? Ho
 Which companies would genuinely value my experience? How do I identify whether a company is truly product-led? What are the red flags before joining a startup? How do I know whether to target startups or established companies first? How do I identify whether a JD is genuine or written in generic PM language?
 
 **Interview mechanics:**
-What exactly happens in a PM interview step-by-step? How do I prepare for product sense, estimation, and case rounds? What does a "good answer" actually sound like? How do I answer behavioral questions within 2–3 minutes without rambling? How do I identify whether my problem is resume, storytelling, communication, confidence, or product depth?
+What exactly happens in a PM interview step-by-step? How do I prepare for product sense, estimation, and case rounds? What does a "good answer" actually sound like? How do I answer "How would you improve X?" or "Design a feature for Y"? How do I handle "DAU dropped 15%" investigation questions? How do I answer behavioral questions within 2–3 minutes without rambling? How do I prioritize when CEO, Sales, and Customers all want different things? How do I identify whether my problem is resume, storytelling, communication, confidence, or product depth?
 
 **Story and portfolio:**
 What does a strong PM story sound like for someone with my background? How do I create a master story bank? How do I choose portfolio projects that create strong interview conversations? How do I tailor my resume for different PM roles?

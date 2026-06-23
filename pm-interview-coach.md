@@ -725,22 +725,228 @@ Use company-specific case scenarios from prep kit first. If not available, adapt
 ---
 
 ### PRODUCT SENSE — Product Breakdown / Design Round
+*(Source: Lewis C. Lin "Decode and Conquer", Cracking the PM Interview, IITK PM Casebook 2024-25)*
 
-**Product critique:**
+Product sense questions test whether you can think like a PM who ships — not a PM who talks about shipping. Every answer must start with a user, move through a problem, and land on a measurable outcome. Jumping straight to features is the single most common failure mode.
+
+**Answer framework for all product sense questions:**
+
+```
+1. CLARIFY   → Ask 1–2 questions to narrow scope (user segment, platform, geography, metric)
+2. USER      → Name the specific user segment you're designing for and why
+3. PAIN      → List 2–4 pain points for that user, then pick one to solve
+4. SOLUTION  → Propose 2–3 solutions, evaluate tradeoffs, pick one
+5. METRICS   → Define how you'd measure success (primary + guardrail)
+6. TRADEOFFS → Name what you're NOT building and why
+```
+
+---
+
+#### Category 1: Product Improvement / Critique
+
+**Questions:**
 - "Walk me through [COMPANY]'s [specific product]. What's working, what's broken, what would you change and why?"
 - "If you were PM of [product] starting tomorrow, what's the first thing you'd investigate?"
+- "Pick a product you use every day. What would you improve about it?"
+- "How would you improve [well-known product] for [specific user segment]?"
 
-**Feature design:**
+**How to answer "How would you improve X?":**
+
+Step 1 — State the product's mission in one sentence. *"Gmail's mission is to help people manage communication efficiently across personal and professional contexts."*
+
+Step 2 — Identify 2–3 user segments. Pick one. *"Power users managing 200+ emails/day, casual users checking once a day, small business owners using it as their primary business tool. I'll focus on power users because they're the highest-retention segment and their pain is the most acute."*
+
+Step 3 — List 3–4 pain points for that segment. Rank by severity. *"1. Email triage takes too long — no way to batch-process by sender or topic. 2. Search is powerful but requires exact recall of keywords. 3. Labels and filters require manual setup that most users never do. 4. Priority Inbox categorization is often wrong. I'd focus on #1 because it's the daily friction point."*
+
+Step 4 — Propose 2–3 solutions. Evaluate effort vs. impact. *"Option A: Smart batching — group emails by thread/sender with one-click archive-all. Low effort, high impact. Option B: AI-generated daily summary with action items extracted. High effort, high impact. Option C: Auto-categorization that improves with user corrections. Medium effort, medium impact. I'd ship Option A first — it's the fastest path to reducing triage time, and we can measure the drop in time-to-inbox-zero."*
+
+Step 5 — Define success metrics. *"Primary: reduction in average time-to-inbox-zero for power users. Guardrail: no increase in important-email-missed rate. Secondary: DAU retention for power user cohort."*
+
+**What interviewers look for:** Did you start with the user or the feature? Did you explain WHY you picked that pain point over others? Did you define a metric before proposing the solution?
+
+**Common mistakes:**
+- Starting with "I would add a feature that..." — no user, no problem
+- Listing 10 improvements without depth on any — shows breadth, not product judgment
+- Picking a pain point the product already solves — means you didn't research
+- Forgetting to define success — means you can't evaluate your own idea
+
+---
+
+#### Category 2: Design a New Product / Feature
+
+**Questions:**
 - "Design a feature that would increase [specific metric] for [COMPANY]'s [product]."
 - "What would you build to address [specific user problem at this company]?"
+- "Design an app for [user type] to solve [problem]."
+- "How would you design [new product category] from scratch?"
+- "Build me a feature to increase engagement for [product]."
 
-**Prioritization:**
+**How to answer "Design a feature for X":**
+
+Step 1 — Clarify scope. *"Before I design, can I ask: are we optimizing for new user acquisition, existing user engagement, or monetization? And is this mobile, web, or both?"*
+
+Step 2 — Define the user. *"I'll focus on mid-market sales reps who use [product] daily but have a 40% feature adoption rate — they signed up for the core workflow but aren't discovering adjacent tools."*
+
+Step 3 — Map the user journey. *"Today, a sales rep logs in → checks their pipeline → updates deal stages → logs out. The drop-off happens between 'check pipeline' and 'use forecasting tools' because the forecasting UI is buried three clicks deep and requires manual data entry."*
+
+Step 4 — Propose the feature. *"I'd build an auto-generated weekly forecast card that appears on the pipeline view every Monday morning. It pulls from deal velocity data the rep already enters, requires zero additional input, and surfaces three things: deals likely to close this month, deals at risk, and pipeline coverage ratio. One-click to drill into any number."*
+
+Step 5 — Define success. *"Primary metric: weekly forecasting feature adoption rate (target: 30% of active reps in first quarter). Guardrail: no increase in forecast inaccuracy. Leading indicator: click-through rate on the forecast card."*
+
+Step 6 — Articulate tradeoffs. *"I'm NOT building a full forecasting suite — that's a 6-month project. This is a lightweight entry point that earns trust before we invest in the larger system. The risk is that auto-generated forecasts are wrong enough to erode trust, so we'd need a feedback mechanism from day one."*
+
+**What interviewers look for:** User journey thinking (not just features). Clear articulation of WHY this feature over alternatives. Awareness of what you're choosing NOT to build.
+
+---
+
+#### Category 3: Prioritization
+
+**Questions:**
 - "You have 5 feature requests and a 3-person engineering team for one quarter. Walk me through how you'd prioritize."
 - "The CEO wants Feature A. Sales wants Feature B. Customers are asking for Feature C. What do you build and why?"
+- "You have limited resources. How do you decide between fixing tech debt and building new features?"
+- "Your roadmap has 3 items. A critical bug comes in. What do you do?"
 
-**Product strategy:**
+**How to answer prioritization questions:**
+
+Step 1 — Establish criteria. *"I'd evaluate each against three dimensions: impact on the metric we're trying to move, effort required (engineering weeks), and strategic alignment with where the product needs to be in 12 months."*
+
+Step 2 — Score or rank explicitly. Don't just list pros and cons — commit to a ranking.
+
+**Model answer for "CEO vs. Sales vs. Customers":**
+*"First, I'd understand what's behind each request — not the feature, but the problem. The CEO's request often reflects a strategic bet they're making. Sales wants something that closes deals. Customers want something that solves a daily pain.*
+
+*I'd map each to our current North Star metric. If we're in a growth phase and the Sales feature directly unblocks pipeline — that might win. If we're in a retention phase and customer churn is spiking because of the missing feature — that wins instead.*
+
+*I'd push back on the CEO's request by asking: 'What happens if we don't build this for 6 months?' If the answer is 'we miss a market window,' it's urgent. If it's 'I just think it's important,' it can wait.*
+
+*For this quarter, I'd build the customer feature because it directly reduces churn — which is our biggest lever right now. I'd give Sales a workaround or manual process for this quarter and slot their feature for next quarter. I'd present the CEO's request as a Q3 strategic initiative with a lightweight prototype to validate the thesis first."*
+
+**What interviewers look for:** A framework, not a gut call. Willingness to say no to a senior stakeholder with reasoning. Connecting prioritization back to a business metric.
+
+**Common mistakes:**
+- Trying to build everything — "We could do all three if we scope down" — shows inability to make hard choices
+- Defaulting to the CEO because they're senior — shows political thinking, not product thinking
+- No framework — just vibes and "I think Feature B is most impactful" without explaining why
+
+---
+
+#### Category 4: Product Strategy
+
+**Questions:**
 - "Where do you see [COMPANY]'s [product area] in 3 years? What would you build toward that?"
 - "How would you define success for [product] 12 months from now?"
+- "A competitor just launched a feature that copies your core product. What do you do?"
+- "Should [COMPANY] enter [adjacent market]? Why or why not?"
+- "How would you monetize [free product]?"
+
+**How to answer "Where do you see X in 3 years?":**
+
+Step 1 — Anchor in the current state. *"Today, [product] does [X] for [user segment]. The core value prop is [Y]. Revenue comes from [Z]."*
+
+Step 2 — Identify the market shift. *"The market is moving toward [trend] because [reason]. The companies that win in 3 years will be the ones that [specific capability]."*
+
+Step 3 — Define your vision. *"I'd build toward [specific end state] by investing in three phases: (1) [near-term bet], (2) [mid-term platform play], (3) [long-term moat]. The thesis is that [why this sequence wins]."*
+
+Step 4 — Name the risk. *"The biggest risk is [X]. If that happens, the fallback is [Y]."*
+
+**Model answer for "Competitor copies your core product":**
+*"First, I'd separate signal from noise. A competitor launching a lookalike feature is not the same as a competitor winning your customers. I'd check three things immediately: are we seeing increased churn? Are prospects mentioning the competitor in sales calls? Is the competitor's version actually better, or just marketed better?*
+
+*If the answer is 'they're gaining ground' — I'd double down on our differentiation, not try to match their feature list. Matching features is a race to commodity. Instead, I'd identify the 2–3 things our power users love that the competitor can't easily replicate — usually that's depth of integration, workflow customization, or data that compounds over time.*
+
+*Short-term: ship the features that widen the gap for our best customers. Medium-term: build the switching cost that makes leaving expensive — integrations, data lock-in, team workflows. Long-term: move up the stack — if the competitor is competing on the feature, compete on the platform."*
+
+**What interviewers look for:** Market awareness beyond the product. Ability to think in time horizons. Willingness to make a bet and defend it.
+
+---
+
+#### Category 5: Favorite Product
+
+**Questions:**
+- "What's your favorite product and why?"
+- "Tell me about a product you think is poorly designed."
+- "What's the best product experience you've had recently?"
+- "What app on your phone would you redesign?"
+
+**How to answer "What's your favorite product?":**
+
+This is a disguised product-sense question. The interviewer wants to see if you can analyze a product with depth — not just say "I like Notion because it's clean."
+
+**Framework:**
+1. Name the product and the specific use case (not just the product)
+2. Explain what it does well at a structural level (not "it's intuitive" — WHY is it intuitive?)
+3. Identify one weakness or missed opportunity
+4. Suggest what you'd change and why
+
+**Model answer:**
+*"I'll go with Linear for issue tracking. Specifically, how it handles the transition from planning to execution for a 5–10 person product team.*
+
+*What it does well: it made speed a feature. Every interaction is keyboard-first, transitions are instant, and the default views match how PMs actually think about work — cycles, not sprints. They removed friction that Jira normalized. The insight was that project management tools had optimized for configurability and forgot that speed-to-action is the actual metric for the user.*
+
+*The weakness: Linear's reporting is shallow. It's great for doing the work but weak for communicating the work. If you need to show a VP what happened last quarter, you're exporting to a spreadsheet. That's a gap — the people who approve the roadmap and the people who execute it use different tools, and Linear only serves one side.*
+
+*What I'd build: a stakeholder view — a read-only dashboard that pulls from existing cycle data, requires zero extra input from the team, and answers the three questions leadership always asks: what shipped, what's next, what's blocked. The PM doesn't maintain it. It generates itself from the work that's already tracked."*
+
+**Common mistakes:**
+- Picking a product you can't analyze deeply — "I like Spotify" with no structural insight
+- Only saying what's good — no weakness means no product judgment
+- Picking an obscure product the interviewer has never used — they can't evaluate your analysis
+
+---
+
+#### Category 6: Metrics and Measurement
+
+**Questions:**
+- "How would you measure the success of [feature]?"
+- "Define the North Star metric for [product]."
+- "Your DAU dropped 15% week-over-week. Walk me through your investigation."
+- "How would you set up an A/B test for [feature change]?"
+- "What metrics would you put on a dashboard for [product area]?"
+
+**How to answer "How would you measure success?":**
+
+Step 1 — State the goal of the feature/product. *"The goal of this feature is to reduce time-to-first-value for new users from 3 days to under 1 hour."*
+
+Step 2 — Define a primary metric (the one number you'd bet on). *"Primary: percentage of new users who complete their first [core action] within 60 minutes of signup."*
+
+Step 3 — Define guardrail metrics (what you don't want to break). *"Guardrails: no increase in 7-day churn for new users, no decrease in support ticket quality (indicating confused users who were rushed through)."*
+
+Step 4 — Define leading indicators (early signals before the primary metric moves). *"Leading: onboarding completion rate, time spent on setup screen, drop-off point in the setup flow."*
+
+**Model answer for "DAU dropped 15%":**
+*"Before I investigate, I'd ask: is this 15% across all users, or concentrated in a segment? Is it sudden or a gradual decline? Did anything ship this week?*
+
+*Investigation framework:*
+*1. Segment the drop — by platform (iOS vs. Android vs. web), geography, user cohort (new vs. returning), acquisition channel. If the drop is concentrated, the cause is usually specific.*
+*2. Check for external factors — app store update, competitor launch, seasonal pattern, marketing campaign that ended, a viral moment that inflated the baseline.*
+*3. Check for internal factors — deployment this week, feature flag change, infrastructure incident, broken flow, increased latency.*
+*4. Look at the funnel — where in the session are users dropping? Login? Home screen? Core action? If login is fine but core action drops, something in the product changed. If login drops, something outside the product changed.*
+*5. Validate with qualitative data — support tickets, app store reviews, social media mentions. A 15% drop generates noise somewhere.*
+
+*Once I've isolated the cause, I'd categorize: is it a bug (fix immediately), a product change we shipped (evaluate and potentially roll back), an external factor (monitor and adapt), or a structural trend (requires strategic response)?*
+
+*I'd present findings as: here's what we know, here's what we don't know yet, here's what I recommend, and here's the timeline to confirm."*
+
+**What interviewers look for:** Structured investigation, not guessing. Asking clarifying questions before diving in. Distinguishing between correlation and causation.
+
+**Common mistakes:**
+- Jumping to "it's a bug" without segmenting
+- Not asking whether the baseline was artificially inflated
+- Proposing fixes before diagnosing the cause
+- Ignoring external factors entirely
+
+---
+
+#### Product Sense Evaluation Rubric (expanded)
+
+Use this when scoring product sense answers in mock sessions:
+
+**Strong:** Named a specific user segment before designing. Articulated 2+ pain points and justified which one to solve. Proposed multiple solutions and evaluated tradeoffs. Defined a primary metric and at least one guardrail. Acknowledged what they chose NOT to build. Answer took 4–6 minutes with a clear structure the interviewer could follow.
+
+**Acceptable:** Good instincts — identified a real user problem and proposed a reasonable solution. But either skipped user definition, didn't compare alternatives, or forgot to define metrics. Structure was visible but not tight.
+
+**Needs Work:** Jumped straight to a feature without naming the user or the problem. No metrics. No tradeoff discussion. Answer was either too short (under 2 minutes, surface-level) or too long (over 8 minutes, wandering). Would not pass at a product-led company.
 
 ---
 
